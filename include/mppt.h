@@ -23,7 +23,6 @@ extern float prevPower;
 //======Timing Control =======
 extern unsigned long last_charge_time;
 const unsigned long charge_interval = 200;
-
 // ======= OFF Mode Counter =======
 const int OFF_NUM = 9;               
 extern int off_count;

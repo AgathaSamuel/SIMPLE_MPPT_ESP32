@@ -87,16 +87,26 @@ void displayTask(void *pvParameters) {
 
         // Mode display
         display.setCursor(0, 43);
-        display.print("MODE: ");
+        display.print("MODE:");
         if (display_mode == ON_MODE) display.print("ON");
         else if (display_mode == BULK) display.print("BULK");
         else if (display_mode == FLOAT_MODE) display.print("FLOAT");
         else display.print("OFF");
 
         // Vout target
+        // display.setCursor(0, 53);
+        // snprintf(buf, sizeof(buf), "Vout: %.2fV", display_vout_target);
+        // display.print(buf);
+
         display.setCursor(0, 53);
-        snprintf(buf, sizeof(buf), "Vout: %.2fV", display_vout_target);
-        display.print(buf);
+        display.print("LOAD:");
+        if(dpload > 0.01f) {
+            display.print("CONNECTED");
+        } else {
+            display.print("NOT CONNECTED");
+        }
+
+
 
         display.display();
 
