@@ -1,9 +1,7 @@
 #ifndef BLYNK_H
 #define BLYNK_H
 
-#define BLYNK_TEMPLATE_ID "TMPL6ljXgUAyJ"
-#define BLYNK_TEMPLATE_NAME "MPPT"
-#define BLYNK_AUTH_TOKEN "cBV-E2JIg9n4YGlAAr-imArgX422R4Km"
+
 
 #include <WiFi.h>
 
