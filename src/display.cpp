@@ -89,24 +89,41 @@ void displayTask(void *pvParameters) {
         display.setCursor(0, 43);
         display.print("MODE:");
         if (display_mode == ON_MODE) display.print("ON");
-        else if (display_mode == BULK) display.print("BULK");
+        else if (display_mode == BULK) display.print("MPPT");
         else if (display_mode == FLOAT_MODE) display.print("FLOAT");
         else display.print("OFF");
 
         // Vout target
-        // display.setCursor(0, 53);
-        // snprintf(buf, sizeof(buf), "Vout: %.2fV", display_vout_target);
-        // display.print(buf);
-
         display.setCursor(0, 53);
-        display.print("LOAD:");
-        if(dpload > 0.01f) {
-            display.print("CONNECTED");
-        } else {
-            display.print("NOT CONNECTED");
+        if(mode != OFF_MODE)
+        {
+            snprintf(buf, sizeof(buf), "VOUT:%.1fV", display_vout_target);
+            display.print(buf);
+        }
+        else
+        {
+            display.print("VOUT:0.0V");
         }
 
-
+        
+        display.setCursor(62, 43);
+        display.print("LOAD:");
+        if(fabs(dpload) > 0.01f) {
+            display.print("CN");
+        } else {
+            display.print("NC");
+        }
+        
+        display.setCursor(62,53);
+        display.print("BT:");
+        if(dib > 0)
+        {
+            display.print("DISCHG");
+        }
+        else 
+        {
+            display.print("CHG");
+        }
 
         display.display();
 

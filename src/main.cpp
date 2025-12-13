@@ -5,6 +5,7 @@
 #include "display.h"
 #include "mppt.h"
 #include "Buzzer.h"
+#include "blynk.h"
 
 #define BUZZER_PIN 16
 
@@ -41,6 +42,7 @@ void setup() {
 
 
     xTaskCreatePinnedToCore(displayTask, "Display Task", 4096, NULL, 1, NULL, 1);
+    xTaskCreatePinnedToCore(blynkTask, "Blynk Task", 8192, NULL, 1, NULL, 0);
 }
 
 void loop() {
